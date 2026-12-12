@@ -58,18 +58,6 @@ app.register_blueprint(account_bp)
 if not app.secret_key:
     raise Exception("SECRET_KEY missing")
 
-@app.before_request
-def _global_account_gate():
-    # One account identity is shared by Career and the other game modes.
-    # Static files and authentication pages remain public.
-    if request.path.startswith('/static/') or request.path.startswith('/account/'):
-        return None
-    if request.path in ('/favicon.ico',):
-        return None
-    if not session.get('account_id'):
-        return redirect('/account/login?next=' + request.path)
-    return None
-
 BEIJING_2008 = {
     "오승환",
     "장원삼",
